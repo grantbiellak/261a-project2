@@ -4,8 +4,7 @@ author: "Grant Biellak"
 date: today
 date-format: long
 thanks: "Project repository available at: [https://github.com/grantbiellak/261a-project2](https://github.com/grantbiellak/261a-project2)."
-abstract: California spends billions of dollars on public education each year, but math proficiency still varies widely across its schools. This paper investigates whether schools that spend more money per pupil have higher math proficiency once English learner share and student poverty are taken into account. It further investigates whether the benefits of spending are larger at high-poverty schools. Using 2018-2019 (pre-COVID) data from the California Department of Education and the CAASPP Smarter Balanced assessments, I regress the percentage of students meeting or exceeding the math standard on the percentage of students eligible for free or reduced price meals, the percentage of English learners, and on the log per-student spending for 4,665 public elementary schools. I then add an interaction between spending and poverty to answer whether the benefits of spending are greater at high-poverty schools. I find no statistically significant relationship between per-pupil spending and math proficiency after controlling for poverty and English learner share. There is also no evidence that this relationship differs with poverty level. The strongest predictor of math proficiency is by far poverty, suggesting that differences in spending are negligible when explaining gaps between schools.
-
+abstract: California spends billions of dollars on public education each year, but math proficiency still varies widely across its schools. This paper investigates whether schools that spend more money per pupil have higher math proficiency once English learner share and student poverty are taken into account. It further investigates whether the benefits of spending are larger at high-poverty schools. Using 2018-2019 (pre-COVID) data from the California Department of Education and the CAASPP Smarter Balanced assessments, I regress the percentage of students meeting or exceeding the math standard on the proportion of students eligible for free or reduced-price meals, the proportion of English learners, and the log per-student spending for 4,665 public elementary schools. I then add an interaction between spending and poverty to answer whether the benefits of spending are greater at high-poverty schools. I find no statistically significant relationship between per-pupil spending and math proficiency after controlling for poverty and English learner share, nor evidence that this relationship changes with poverty level.
 format: pdf
 bibliography: references.bib
 number-sections: true
@@ -23,20 +22,20 @@ data <- data[data$spending > 5000 & data$spending < 30000, ]
 ```
 
 # Introduction
-Public schools throughout California are well known to be extremely diverse in both culture and wealth. In an article by CalMatters [@calmatters_2026], it is said that schools with higher amounts of English learners and higher amounts of children in poverty get more funding. The motivation of this paper is to investigate whether this additional funding per student at such schools raises the pass percentage rate of the California state math test.
+Public schools throughout California are well known to be extremely diverse in both culture and wealth. In an article by CalMatters [@calmatters_2026], it is said that schools with higher numbers of English learners and higher numbers of children in poverty get more funding. The motivation of this paper is to investigate whether this additional funding per student at such schools raises the pass percentage rate of the California state math test.
 
 School spending has been a widely debated topic for many decades, with the main topic revolving around how much it actually helps. Research such as the Coleman Report suggests that school resources explain little of the difference in achievement in comparison to a student's background [@coleman_1966]. Recent studies have argued that increases in spending do increase achievement, with a large impact on low-income students [@jackson_2016]. One issue with this research, however, is that it measures spending at the district level, which hides the differences between schools in the same district. Starting in the 2018-2019 school year, legislation passed requiring states to report per-student spending at each individual school [@essa_2015]. This makes it possible to ask whether schools that spend more have higher math proficiency, and whether any benefit of spending is larger at high-poverty schools.
 
-To answer this question, I combined 2018-2019 data on poverty, English learners, per-student spending, and math test scores for 4,912 California public elementary schools [@cde_frpm; @cde_cupc; @cde_ppe; @caaspp_2019]. I regressed the percentage of students at or exceeding the math standard on log per-student spending, the percentage of students eligible for free or reduced price meals (FRPM), and the percentage of English learners. I extended this regression by adding an interaction between spending and poverty to test whether spending matters more at high-poverty schools. My analysis found no significant relationship between spending and math proficiency with FRPM and percentage of English learners held constant. I further found that there is no evidence this relationship depends on poverty level.
+To answer this question, I combined 2018-2019 data on poverty, English learners, per-student spending, and math test scores for 4,665 California public elementary schools [@cde_frpm; @cde_cupc; @cde_ppe; @caaspp_2019]. I regressed the percentage of students at or above the math standard on log per-student spending, the proportion of students eligible for free or reduced-price meals (FRPM), and the proportion of English learners. I extended this regression by adding an interaction between spending and poverty to test whether spending matters more at high-poverty schools. My analysis found no significant relationship between spending and math proficiency with FRPM and the proportion of English learners held constant. I further found that there is no evidence this relationship depends on poverty level.
 
-This paper will highlight the data used, methods performed, results of those methods, and finally discuss the results and limitations I encountered.
+This paper will discuss the data used, methods performed, results of those methods, and finally the results and limitations I encountered.
 
 # Data {#sec-data}
-The data used in this paper came from four different sources. These sources each individually included each relevant variable that was used. One observational unit in this data was one California public elementary school. In total, there were 4,912 public schools present. The relevant variables used are as follows: `math`, which represented the percentage of students at or above the math standard; `pct_el`, which represented the percentage of English learners; `pct_frpm`, which represented the percentage of students who are on free or reduced price meals; and `spending`, which was the total spending per student. Since these variables came from four different datasets, I merged them together on each school's ID.
+The data used in this paper came from four different sources. These sources each individually included one relevant variable that was used. One observational unit in this data was one California public elementary school. In total, there were 4,912 public schools present. This does not cover all California public elementary schools, as about 650 lacked spending data. The relevant variables used are as follows: `math`, which represented the percentage of students at or above the math standard; `pct_el`, which represented the proportion of English learners; `pct_frpm`, which represented the proportion of students who are on free or reduced-price meals; and `spending`, which was the total spending per student. Since these variables came from four different datasets, I merged them together on each school's ID.
 
-One major transformation that had to be made to the data was to drop values that seemed impossible for the variable `spending`. It appeared that some schools had data entry issues, as there are 247 schools that reported spending of lower than \$5,000 or higher than \$30,000 per student. This includes schools that reported numbers such as \$3,900,000 or \$0, which are both not possible. As a result of this, schools were filtered to be between \$5,000 and \$30,000 for spending. This left 4,665 total elementary schools present in the data.
+One major transformation that had to be made to the data was to drop values that seemed impossible for the variable `spending`. It appeared that some schools had data entry issues, as there are 247 schools that reported spending of lower than \$5,000 or higher than \$30,000 per student. This includes schools that reported numbers such as \$3,900,000 or \$513, which are both very unlikely. As a result of this, schools were filtered to be between \$5,000 and \$30,000 for spending. This left 4,665 total elementary schools present in the data.
 
-The response variable, math proficiency, has a roughly normal distribution (@fig-math). The highest peak occurs right around 30%, which is surprising since California is generally thought to have a strong public education system.
+The response variable, math proficiency, has a roughly normal distribution with a slight right skew (@fig-math). The highest peak occurs right around 30%.
 
 ```{r fig-math}
 #| echo: false
@@ -70,13 +69,13 @@ ggplot(data, aes(x = log(spending))) +
   labs(x = "Log per-student spending", y = "Count")
 ```
 
-In the distribution of FRPM (@fig-frpm), the most frequent percentages are the largest, which could be explained by some entire school districts guaranteeing students FRPM.
+In the distribution of FRPM (@fig-frpm), the most frequent proportions are the largest, which could be explained by some entire school districts guaranteeing students FRPM.
 
 ```{r fig-frpm}
 #| echo: false
 #| warning: false
 #| message: false
-#| fig-cap: "Distribution of percent FRPM"
+#| fig-cap: "Distribution of the proportion of students eligible for FRPM"
 #| fig-width: 3.5
 #| fig-height: 2.5
 #| fig-pos: "H"
@@ -87,13 +86,13 @@ ggplot(data, aes(x = pct_frpm)) +
   labs(x = "Proportion eligible for FRPM", y = "Count")
 ```
 
-The distribution of English learners (@fig-el) is right skewed, with most schools having between 11% and 38% English learners, and a median around 23%. Very few schools have a majority of English learners.
+The distribution of English learners (@fig-el) is right skewed, with most schools having between 11% and 38% English learners, and a median around 23%. 
 
 ```{r fig-el}
 #| echo: false
 #| warning: false
 #| message: false
-#| fig-cap: "Distribution of percent English learners"
+#| fig-cap: "Distribution of the proportion of English learners"
 #| fig-width: 3.5
 #| fig-height: 2.5
 #| fig-pos: "H"
@@ -104,9 +103,25 @@ ggplot(data, aes(x = pct_el)) +
   labs(x = "Proportion English learners", y = "Count")
 ```
 
+The last important plot is that of log spending vs. math proficiency (@fig-scatter). From this plot, it is hard to tell if there is any correlation between the two; if anything, there is a slightly negative one. 
+```{r fig-scatter}
+#| echo: false
+#| warning: false
+#| message: false
+#| fig-cap: "Scatterplot of log per-student spending and math proficiency"
+#| fig-width: 5
+#| fig-height: 3.5
+#| fig-pos: "H"
+
+ggplot(data, aes(x = log(spending), y = math)) +
+  geom_point() +
+  theme_minimal() +
+  labs(x = "Log per-student spending", y = "% meeting or exceeding math standard")
+```
+
 # Methods {#sec-methods}
 
-In order to test the main question of this paper, I regressed the percentage of students at or exceeding the math standard on log per-student spending, the percentage of students eligible for FRPM, and the percentage of English learners. The goal of this regression was to find out if the slope parameter for spending, $\beta_1$, showed a significant relationship after holding poverty and English learners constant. A log transformation was applied to spending because spending likely has diminishing returns. This means that one more dollar of spending should matter more for a school that spends less per student. The assumptions I must make to run all tests are that there is a linear relationship between the predictors and the outcome variable, the errors are independent, the variance of the errors is constant, and the errors are normally distributed. Without these assumptions, we cannot assume that the distribution of $\beta_1$ will be a $t$-distribution.
+In order to test the main question of this paper, I regressed the percentage of students at or above the math standard on log per-student spending, the proportion of students eligible for FRPM, and the proportion of English learners. The goal of this regression was to find out if the slope parameter for spending, $\beta_1$, showed a significant relationship after holding poverty and English learners constant. A log transformation was applied to spending because spending likely has diminishing returns. This means that one more dollar of spending should matter more for a school that spends less per student. The assumptions I must make to run all tests are that there is a linear relationship between the predictors and the outcome variable, the errors are independent, the variance of the errors is constant, and the errors are normally distributed. Without these assumptions, we cannot assume that the distribution of the test statistic of $\beta_1$ will be a $t$-distribution.
 
 The model I used was:
 $$
@@ -115,14 +130,14 @@ $$
 
 where
 
-- $Y_i$ = percentage of students at or exceeding the math standard at school $i$
+- $Y_i$ = percentage of students at or above the math standard at school $i$
 - $X_{1i}$ = per-student spending at school $i$
-- $X_{2i}$ = percentage of students eligible for FRPM at school $i$
-- $X_{3i}$ = percentage of English learners at school $i$
+- $X_{2i}$ = proportion of students eligible for FRPM at school $i$
+- $X_{3i}$ = proportion of English learners at school $i$
 - $\beta_0$ = intercept
-- $\beta_1$ = the change in math proficiency for a one unit increase in log spending, holding the other variables constant
-- $\beta_2$ = the change in math proficiency for a one unit increase in FRPM, holding the other variables constant
-- $\beta_3$ = the change in math proficiency for a one unit increase in English learners, holding the other variables constant
+- $\beta_1$ = the change in math proficiency for a one-unit increase in log spending, holding the other variables constant
+- $\beta_2$ = the change in math proficiency for a one-unit increase in FRPM, holding the other variables constant
+- $\beta_3$ = the change in math proficiency for a one-unit increase in English learners, holding the other variables constant
 - $\varepsilon_i$ = random error term for school $i$
 
 To find if $\beta_1$ shows a significant relationship, I performed a hypothesis test using the following hypotheses:
@@ -147,7 +162,7 @@ The extended model is as follows:
 $$
 Y_i = \beta_0 + \beta_1 \log(X_{1i}) + \beta_2 X_{2i} + \beta_3 X_{3i} + \beta_4 \log(X_{1i}) X_{2i} + \varepsilon_i
 $$
-In this regression, $\beta_4$ measures how the effect of spending on math proficiency changes as the percentage of students that are eligible for FRPM increases. If $\beta_4$ is positive, that means spending has a stronger relationship with math proficiency at higher-poverty schools. In order to test this, I performed a hypothesis test on $\beta_4$:
+In this regression, $\beta_4$ measures how the effect of spending on math proficiency changes as the proportion of students who are eligible for FRPM increases. If $\beta_4$ is positive, that means spending has a stronger relationship with math proficiency at higher-poverty schools. In order to test this, I performed a hypothesis test on $\beta_4$:
 
 
 $$
@@ -158,7 +173,7 @@ $$
 T = \frac{b_4 - 0}{\text{SE}(b_4)} \sim t_{n-5} \quad
 $$
 
-Finally, to compare the two models, I used adjusted $R^2$. Adjusted $R^2$ measures the proportion of variation in math proficiency explained by the model. I chose adjusted $R^2$ since one model has an extra predictor, which is guaranteed to increase normal $R^2$.
+Finally, to compare the two models, I used adjusted $R^2$. Adjusted $R^2$ measures the proportion of variation in math proficiency explained by the model, penalized for the number of predictors. I chose adjusted $R^2$ since one model has an extra predictor, which is guaranteed to increase normal $R^2$.
 
 The programming language `R` [@R_language] was used to compute values for all tests. The command `lm()` was used to fit both models, and `summary()` was used to find the test statistics and p-values.
 
@@ -179,17 +194,28 @@ z <- list(p_value = p_val)
 adj_r2 <- summary(model)$adj.r.squared
 ```
 
+```{r tbl-base}
+#| echo: false
+#| tbl-cap: "Estimated coefficients for the base model."
+#| tbl-pos: "H"
 
-To start, we can evaluate the results from the base model. From the `lm()` function in R, I got a $b_1$ value of `r round(coefficients(model)["log(spending)"], 2)`. This means that while holding FRPM and English learners constant, a 10% increase in per-student spending is associated with an increase of about 0.1 percentage points in math proficiency. The p-value for $b_1$ is `r round(z$p_value, 2)`, which is above the significance level of 0.05. This means that we fail to reject the null hypothesis, and there is no significant evidence that spending per student is associated with school math proficiency scores. 
+knitr::kable(data.frame(
+  Coefficient = c("$b_0$ (Intercept)", "$b_1$ (log spending)", "$b_2$ (FRPM)", "$b_3$ (English learners)"),
+  Estimate = round(coefficients(model), 2)
+), row.names = FALSE, format = "latex", booktabs = TRUE, escape = FALSE)
+```
 
-In order to verify this result, however, the assumptions present must be met. From the fitted vs. residual plot (@fig-residual-base), we can see that there may be a very slight non-linear relationship, but it is not strong enough to assume that there is a non-linear relationship. The variance is also roughly constant, as there is no distinct fan or funnel shape. Independence of errors is not easily assumed, as it cannot be shown from the plots. Each school is treated as an independent observation, but schools within the same district may share the same funding, which would break the independence of errors assumption. Lastly, the quantile-quantile plot stays on the 45-degree line for nearly the entire time, which means that the errors are normally distributed. In the case where we can assume independence of errors, this test is statistically valid; therefore, there is not a significant relationship between math proficiency percent and spending.
+
+To start, we can evaluate the results from the base model. From the `lm()` function in R, I got a $b_1$ value of `r round(coefficients(model)["log(spending)"], 2)` (@tbl-base). This means that while holding FRPM and English learners constant, a 10% increase in per-student spending is associated with an increase of about 0.1 percentage points in math proficiency. The p-value for $b_1$ is `r round(z$p_value, 2)`, which is above the significance level of 0.05. This means that we fail to reject the null hypothesis, and there is no significant evidence that spending per student is associated with school math proficiency scores. It is also evident that the highest impact on math proficiency percentage is $b_2$, as it has a coefficient of $-59.11$. This means that every 1 percentage point increase in FRPM lowers the average math proficiency level by 0.59 percentage points. 
+
+In order to verify this result, however, the assumptions present must be met. From the fitted vs. residual plot (@fig-residual-base), we can see that there may be a very slight non-linear relationship, but it is not strong enough to assume that there is a non-linear relationship. The variance is also roughly constant, as there is no distinct fan or funnel shape. Independence of errors is not easily assumed, as it cannot be shown from the plots. Each school is treated as an independent observation, but schools within the same district may share the same funding, which would break the independence of errors assumption. Lastly, the quantile-quantile plot stays on the line for nearly the entire time, which means that the residuals are normally distributed. In turn, the errors are also likely normally distributed. In the case where we can assume independence of errors, this test is statistically valid; therefore, there is no significant evidence of a relationship between math proficiency percent and spending.
 
 
 ```{r fig-residual-base}
 #| echo: false
 #| warning: false
 #| message: false
-#| fig-cap: "Residuals vs. fitted values and normal quantile-quantile plot of residuals for the base model."
+#| fig-cap: "Residuals vs. fitted values and normal quantile-quantile plot of residuals for the base model"
 #| fig-width: 8
 #| fig-height: 3.5
 #| fig-pos: "H"
@@ -226,17 +252,28 @@ z_int <- list(p_value = p_val_int)
 adj_r2_int <- summary(model_int)$adj.r.squared
 ```
 
-Now to look at the extended model which includes an interaction effect between spending and FRPM. The value of the interaction, $b_4$, is `r round(coefficients(model_int)["log(spending):pct_frpm"], 2)`. This means that the slope of $\log(\text{spending})$ decreases as the FRPM increases. The p-value for $b_4$ is `r round(z_int$p_value, 2)`, which is again larger than the significance level of 0.05. As a result, we fail to reject the null hypothesis. There is no significant evidence that spending's effect on math test scores differs based on poverty level.
+```{r tbl-int}
+#| echo: false
+#| tbl-cap: "Estimated coefficients for the interaction model."
+#| tbl-pos: "H"
 
-We again must verify the results the same way as previously. Both the fitted vs. residual plot and the quantile-quantile plot (@fig-residual-interaction) stay almost identical to before, which means that the assumptions are similarly met. This does include the independence assumption, which is not undoubtedly met. The reason the plots are so similar is because the only addition to the model is the interaction term, which is not significantly different from 0. Therefore, the models can be considered nearly identical.
+knitr::kable(data.frame(
+  Coefficient = c("$b_0$ (Intercept)", "$b_1$ (log spending)", "$b_2$ (FRPM)", "$b_3$ (English learners)", "$b_4$ (log spending $\\times$ FRPM)"),
+  Estimate = round(coefficients(model_int), 2)
+), row.names = FALSE, format = "latex", booktabs = TRUE, escape = FALSE)
+```
 
-The base model has an adjusted $R^2$ of `r round(adj_r2, 3)` and the interaction model has an adjusted $R^2$ of `r round(adj_r2_int, 3)`, which shows that adding the interaction term does not improve the model.
+Now we look at the extended model, which includes an interaction effect between spending and FRPM. The value of the interaction, $b_4$, is `r round(coefficients(model_int)["log(spending):pct_frpm"], 2)` (@tbl-int). This means that the slope of $\log(\text{spending})$ decreases as the FRPM increases. This was a surprising result to get, as it means that spending matters less at high-poverty schools. The p-value for $b_4$ is `r round(z_int$p_value, 2)`, which is again larger than the significance level of 0.05. As a result, we fail to reject the null hypothesis. There is no significant evidence that spending's effect on math test scores differs based on poverty level. 
+
+We again must verify the results the same way as previously. Both the fitted vs. residual plot and the quantile-quantile plot (@fig-residual-interaction) stay almost identical to before, which means that the assumptions are similarly met. This does include the independence assumption, which is not undoubtedly met. The reason the plots are so similar is that the only addition to the model is the interaction term, which is not significantly different from 0. Therefore, the models can be considered nearly identical.
+
+The base model has an adjusted $R^2$ of `r round(adj_r2, 3)`, and the interaction model has an adjusted $R^2$ of `r round(adj_r2_int, 3)`, which shows that adding the interaction term does not improve the model.
 
 ```{r fig-residual-interaction}
 #| echo: false
 #| warning: false
 #| message: false
-#| fig-cap: "Residuals vs. fitted values and normal quantile-quantile plot of residuals for the interaction model."
+#| fig-cap: "Residuals vs. fitted values and normal quantile-quantile plot of residuals for the interaction model"
 #| fig-width: 8
 #| fig-height: 3.5
 #| fig-pos: "H"
@@ -258,6 +295,6 @@ p3 + p4
 ```
 
 # Discussion {#sec-discussion}
-In summary, this paper set out to answer the question: after controlling for student poverty and English learner share, do California public elementary schools that spend more per student have higher math proficiency, and is this relationship stronger at high-poverty schools? The answer I found is that there is no significant relationship between per-student spending and math proficiency after holding FRPM and English learners constant. There is also no evidence that this relationship is dependent on poverty level, as the interaction model did not improve on the base model. The strongest predictor of math proficiency was the percentage of students eligible for FRPM. One strength of this study is that it uses school spending data as opposed to district data, which was used in the past. Another strength is that the normality and constant variance assumptions were reasonably met. The largest weakness of this study is that schools within the same district share the same administration and central funding, so the errors are likely not independent. A second weakness of this study is that it takes a one-year snapshot of spending and proficiency. If this is a school's first year of getting larger funding, then there would likely not be an immediate effect on math proficiency. On top of that, California gives more money to schools with a larger amount of high-need students, so a higher amount of spending could mean an already struggling school. A future study could use multiple years of data to see if a school's math proficiency changes as its funding changes.
+In summary, this paper set out to answer the question: after controlling for student poverty and English learner share, do California public elementary schools that spend more per student have higher math proficiency, and is this relationship stronger at high-poverty schools? The answer I found is that there is no significant relationship between per-student spending and math proficiency after holding FRPM and English learners constant. There is also no evidence that this relationship is dependent on poverty level, as the interaction model did not improve on the base model. The strongest predictor of math proficiency was the proportion of students eligible for FRPM. One strength of this study is that it uses school spending data as opposed to district data, which was used in the past. Another strength is that the normality and constant variance assumptions were reasonably met. The largest weakness of this study is that schools within the same district share the same administration and central funding, so the errors are likely not independent. A second weakness of this study is that it takes a one-year snapshot of spending and proficiency. If this is a school's first year of getting larger funding, then there would likely not be an immediate effect on math proficiency. On top of that, California gives more money to schools with a larger number of high-need students, so a higher amount of spending could mean an already struggling school. A future study could use multiple years of data to see if a school's math proficiency changes as its funding changes.
 
 # References
